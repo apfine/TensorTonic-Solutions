@@ -13,10 +13,11 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     N , D = X.shape
     w = np.zeros(D)
     b = 0.0
+    XT = np.ascontiguousarray(X.T)
     for _ in range(steps):
         p = _sigmoid( X@ w + b )
         error = p - y 
-        dw = 1/N * X.T @ error
+        dw = 1/N * XT @ error
         db = np.sum(1/N * error)
         w = w - lr*dw 
         b = b - lr * db 
