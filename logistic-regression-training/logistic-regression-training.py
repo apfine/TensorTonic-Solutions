@@ -17,10 +17,9 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     for _ in range(steps):
         p = _sigmoid( X@ w + b )
         error = p - y 
-        dw = 1/N * XT @ error
-        db = np.sum(1/N * error)
-        w = w - lr*dw 
-        b = b - lr * db 
+        scale = lr/N
+        w = w - scale * (XT @ error)
+        b = b - scale * float(error.sum())
 
     return (w , float(b))
         
